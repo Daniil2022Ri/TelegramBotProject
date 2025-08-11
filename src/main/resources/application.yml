@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/telegram_bot_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: your_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update # Автоматически обновляет схему БД при изменениях
+    show-sql: true # Показывает SQL запросы в консоли для отладки
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+# Конфигурация Telegram бота
+telegram:
+  bot:
+    username:
+    token:
+    chat-id:  # ID группы, куда будут отправляться посты
+
+# Настройки логирования
+logging:
+  level:
+    org.example: DEBUG
+    org.springframework: INFO 
